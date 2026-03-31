@@ -628,16 +628,18 @@
         };
 
         // --- Calendar Logic ---
-        window.changeMonth = function(delta) {
-            currentCalDate.setMonth(currentCalDate.getMonth() + delta);
-            renderCalendar();
-        };
+window.changeMonth = function(delta) {
+    currentCalDate.setDate(1); // Fixes the 31st day overflow bug
+    currentCalDate.setMonth(currentCalDate.getMonth() + delta);
+    renderCalendar();
+};
 
-        window.goToCurrentMonth = function() {
-            currentCalDate = new Date();
-            selectedCalDate = new Date();
-            renderCalendar();
-        };
+window.goToCurrentMonth = function() {
+    currentCalDate = new Date();
+    currentCalDate.setDate(1); // Fixes the 31st day overflow bug for the Today button
+    selectedCalDate = new Date();
+    renderCalendar();
+};
 
         function renderCalendar() {
             const year = currentCalDate.getFullYear();
